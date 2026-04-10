@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Human Model with Three.js</title>
+    <style>
+        body { margin: 0; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script>
+        let scene, camera, renderer, model;
+        var ymove = 1; //0 : 왼쪽 1 : 오른쪽
+        var yspeed = 0.01;
+
+        // 초기화 함수
+        function init() {
+            // 장면(scene) 설정
+            scene = new THREE.Scene();
+
+            // 카메라 설정
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000); // FOV 줄임
+            camera.position.set(0, 0.3, 1.2); // 모델에 더 가까이 배치
+            camera.lookAt(0, 0, 0);
+
+            // 렌더러 설정
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            // GLB 모델 로드
+            loadGLBModel();
+
+            // 조명 추가
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 10, 7.5);
+            scene.add(directionalLight);
+
+            // 배경색 설정
+            scene.background = new THREE.Color(0x333333);
+
+            // 애니메이션 루프
+            animate();
+
+        }
+
+        // GLB 모델 로드 함수
+        function loadGLBModel() {
+            const loader = new THREE.GLTFLoader();
+
+            loader.load(
+                './anatomy.glb',
+                (gltf) => {
+                    model = gltf.scene;
+
+                    // 모델 위치 및 스케일 조정
+                    const box = new THREE.Box3().setFromObject(model);
+                    const size = box.getSize(new THREE.Vector3());
+                    const center = box.getCenter(new THREE.Vector3());
+
+                    model.position.sub(center); // 모델의 중심을 (0, 0, 0)으로 이동
+                    const scaleFactor = 1 / Math.max(size.x, size.y, size.z);
+                    model.scale.set(scaleFactor, scaleFactor, scaleFactor);
+                    model.position.y += 0.12;
+
+                    scene.add(model);
+
+                    console.log('Model loaded successfully');
+                },
+                (xhr) => {
+                    console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+                },
+                (error) => {
+                    console.error('An error occurred:', error);
+                }
+            );
+        }
+
+        // 애니메이션 함수
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // 모델 자동 회전
+            if (model) {
+                if(ymove == 0){
+                    var yspeedup = 0.03
+                    model.rotation.y -= yspeedup; // y축 왼쪽으로 빠른 회전
+                }else if(ymove == 1){
+                    model.rotation.y -= yspeed; // y축 왼쪽으로 회전
+                }else if(ymove == 2){
+                    model.rotation.y += yspeed; // y축 오른쪽으로 회전
+                }else if(ymove == 3){
+                    var yspeedup = 0.03
+                    model.rotation.y += yspeedup; // y축 오른쪽으로 빠른 회전
+                }else{
+                    // 동작 멈춤
+                }
+                
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // 윈도우 크기 변경 시 화면 비율 조정
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+
+        // 초기화 함수 호출
+        init();
+    </script>
+</body>
+</html>

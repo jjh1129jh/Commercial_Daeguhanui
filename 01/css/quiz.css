@@ -1,0 +1,337 @@
+#htmlShow{
+  width:100%;
+  height:100%;
+  /* background: blue; */
+}
+
+.quizType{
+  width:100%;
+  height:100%;
+  position: relative;
+}
+
+/* 타입7 : A 슬라이드 넘기기 */
+#type1.typeA{
+  background: url("../img/quiz/07/01/A_background.png") no-repeat;
+  background-size: 1280px;
+}
+
+#type1.typeA .quiz{
+  width:100%;
+  height:100%;
+}
+
+#type1.typeA .object{
+  position: absolute;
+  cursor: pointer;
+}
+#type1.typeA .object1{z-index: 3;display:none;width:268px;height:457px;top:163px;left:9px;background:url(../img/quiz/07/01/object1.png)}
+#type1.typeA .object2{z-index: 4;display:none;width:268px;height:417px;top:180px;left:258px;background:url(../img/quiz/07/01/object2.png)}
+#type1.typeA .object3{z-index: 5;display:none;width:268px;height:400px;top:187px;left:507px;background:url(../img/quiz/07/01/object3.png)}
+#type1.typeA .object4{z-index: 4;display:none;width:268px;height:419px;top:178px;left:754px;background:url(../img/quiz/07/01/object4.png)}
+#type1.typeA .object5{z-index: 3;display:none;width:268px;height:462px;top:160px;left:1003px;background:url(../img/quiz/07/01/object5.png)}
+
+
+@keyframes object1 {
+  0% { left: 506px;opacity: 0; }
+  100% { left: 9px;opacity: 1; }
+}
+@keyframes object2 {
+  0% { left:   506px;opacity: 0; }
+  100% { left: 258px;opacity: 1; }
+}
+@keyframes object4 {
+  0% { left:   506px;opacity: 0; }
+  100% { left: 754px;opacity: 1; }
+}
+@keyframes object5 {
+  0% { left:    506px;opacity: 0; }
+  100% { left: 1003px;opacity: 1; }
+}
+
+#type1.typeA .object1:hover{background:url(../img/quiz/07/01/object1_h.png)}
+#type1.typeA .object2:hover{background:url(../img/quiz/07/01/object2_h.png)}
+#type1.typeA .object3:hover{background:url(../img/quiz/07/01/object3_h.png)}
+#type1.typeA .object4:hover{background:url(../img/quiz/07/01/object4_h.png)}
+#type1.typeA .object5:hover{background:url(../img/quiz/07/01/object5_h.png)}
+#type1.typeA .top{
+  position: absolute;
+  width:200px;
+  height:45px;
+  top:10px;
+  left:19px;
+  background:url(../img/quiz/07/01/top.png);
+  pointer-events: none !important;
+  z-index: 99999;
+}
+
+#type1.typeA .menu{
+  position: absolute;
+  width:195px;
+  height:71px;
+  top:0px;
+  left:1058px;
+  /* background:url(../img/quiz/07/01/menu.png);
+  background-size: 195px 71px; */
+  z-index: 99998;
+}
+
+#type1.typeA .popup1 .home, #type1.typeA .popup2 .home, #type1.typeA .popup3 .home{
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  top: 140px;
+  left: 1093px;
+  background: url(../img/quiz/07/01/home.png);
+  background-size: 28px 28px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup4 .home{
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  top: 20px;
+  right: 20px;
+  background: url(../img/quiz/07/01/home.png);
+  background-size: 44px 44px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup1 .full, #type1.typeA .popup2 .full, #type1.typeA .popup3 .full{
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  top: 185px;
+  left: 1093px;
+  background: url(../img/quiz/07/01/full.png);
+  background-size: 26px 26px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup4 .full{
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  top: 77px;
+  right: 23px;
+  background: url(../img/quiz/07/01/full.png);
+  background-size: 42px 42px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup1 .fullexit, #type1.typeA .popup2 .fullexit, #type1.typeA .popup3 .fullexit{
+  display: none;
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  top: 185px;
+  left: 1093px;
+  background: url(../img/quiz/07/01/fullexit.png);
+  background-size: 26px 26px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup4 .fullexit{
+  display: none;
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  top: 77px;
+  right: 23px;
+  background: url(../img/quiz/07/01/fullexit.png);
+  background-size: 42px 42px;
+  cursor: pointer;
+  z-index: 99999;
+}
+
+#type1.typeA .popup{
+  display: none;
+  width:1280px;
+  height:720px;
+  position: absolute;
+  top:0;
+  left:0;
+  z-index: 6;
+  background: url(../img/quiz/07/01/notOpen.png);
+}
+
+#type1.typeA .popup1{
+  background: url(../img/quiz/07/01/01/bg.png);
+}
+
+#type1.typeA .popup2{
+  background: url(../img/quiz/07/01/02/bg.png);
+}
+
+#type1.typeA .popup3{
+  background: url(../img/quiz/07/01/03/bg.png);
+}
+
+#type1.typeA .popup4{
+  background: url(../img/quiz/07/01/04/bg.png);
+}
+
+#type1.typeA .popup > .junbi{
+  /* display: none; */
+  width:184px;
+  height:184px;
+  position: absolute;
+  top:308px;
+  left:672px;
+  z-index: 2;
+}
+
+
+
+/* #type1.typeA .popup1 .slide{
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180%;
+  height: 535px;
+}
+#type1.typeA .popup1 .image{
+  width:774px;
+  height:534px;
+}
+
+#type1.typeA .popup1 .image1{ background: url(../img/quiz/07/01/01/1.png);}
+#type1.typeA .popup1 .image2{ background: url(../img/quiz/07/01/01/2.png);}
+#type1.typeA .popup1 .image3{ background: url(../img/quiz/07/01/01/3.png);}
+#type1.typeA .popup1 .image4{ background: url(../img/quiz/07/01/01/4.png);}
+#type1.typeA .popup1 .image5{ background: url(../img/quiz/07/01/01/5.png);}
+#type1.typeA .popup1 .image6{ background: url(../img/quiz/07/01/01/6.png);}
+#type1.typeA .popup1 .image7{ background: url(../img/quiz/07/01/01/7.png);}
+#type1.typeA .popup1 .image8{ background: url(../img/quiz/07/01/01/8.png);}
+#type1.typeA .popup1 .image9{ background: url(../img/quiz/07/01/01/9.png);}
+#type1.typeA .popup1 .image10{background: url(../img/quiz/07/01/01/10.png);}
+#type1.typeA .popup1 .image11{background: url(../img/quiz/07/01/01/11.png);}
+#type1.typeA .popup1 .image12{background: url(../img/quiz/07/01/01/12.png);}
+#type1.typeA .popup1 .image13{background: url(../img/quiz/07/01/01/13.png);}
+
+#type1.typeA .popup1 .slick-dots li.slick-active button:before {
+  color:#3c7980 !important;
+}
+
+#type1.typeA .popup1 .slick-dots li button:before {
+  opacity: 1 !important;
+  font-size: 58px !important;
+  top: -13px !important;
+  color:#fff;
+  text-shadow: 2px 2px 2px #0000002e;
+} */
+
+/* 1번 구역 */
+#type1.typeA .popup1 .videoarea{
+    position: absolute;
+    top: 52.5%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    width:866px;
+    height:487px;
+}
+#type1.typeA .popup1 .videoarea .blackarea{
+  position: relative;
+  width:100%;
+  height:100%;
+  background: #000;
+}
+#type1.typeA .popup1 .videoarea video{
+  position: absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  width:100%;
+}
+
+
+/* 2번 구역 */
+
+#type1.typeA .popup2 .videoarea{
+  position: absolute;
+  top: 52.5%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  width:866px;
+  height:487px;
+}
+#type1.typeA .popup2 .videoarea .blackarea{
+  position: relative;
+  width:100%;
+  height:100%;
+  background: #000;
+}
+#type1.typeA .popup2 .videoarea video{
+  position: absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  width:100%;
+}
+
+/* 3번 구역 */
+
+#type1.typeA .popup3 .videoarea{
+  position: absolute;
+  top: 52.5%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  width:866px;
+  height:487px;
+}
+#type1.typeA .popup3 .videoarea .blackarea{
+  position: relative;
+  width:100%;
+  height:100%;
+  background: #000;
+}
+#type1.typeA .popup3 .videoarea video{
+  position: absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+  width:100%;
+}
+
+#type1.typeA .popup1 .skip, #type1.typeA .popup2 .skip, #type1.typeA .popup3 .skip{
+	width: 90px;
+	height: 30px;
+	background: url(../../common/css/img/footer/skip_w.png);
+	background-size: 90px 30px;
+	position: absolute;
+  bottom: 30px;
+  right: 30px;
+	cursor: pointer;
+	opacity: 0.5;
+}
+
+/* 4번 구역 */
+
+#type1.typeA .popup4 .anatomy{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}    
+#type1.typeA .popup4 .glbMove, #type1.typeA .popup4 .glb360, #type1.typeA .popup4 .glbZoom{
+  width:70px;
+  height: auto;
+  position: absolute;
+  bottom: 24px;
+  z-index: 10000;
+  pointer-events: none;
+}   
+
+#type1.typeA .popup4 .glbMove{right:210px;}
+#type1.typeA .popup4 .glb360{right:120px;}
+#type1.typeA .popup4 .glbZoom{right:30px;}
+
